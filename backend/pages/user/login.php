@@ -1,0 +1,61 @@
+<?php
+session_start();
+if (isset($_SESSION['admin_logged_in'])) {
+    echo "<script>
+    alert('anda sudah login');
+    window.location.href='../dashboard/index.php';
+    </script>";
+    exit();
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login Admin</title>
+  <link rel="stylesheet" href="../../template_admin/css/styles.css">
+  <link rel="shortcut icon" href="../../template_admin/assets/img/">
+</head>
+<body class="bg-light d-flex justify-content-center align-items-center" style="min-height:100vh;">
+
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-5">
+        <div class="card shadow p-4">
+          <h4 class="mb-4 text-center"> Login</h4>
+
+          <form action="../../action/auth/login_proses.php" method="POST">
+         
+            <div class="mb-3">
+              <label for="emailInput" class="form-label"> Email</label>
+              <input type="email" class="form-control" name="email" id="emailInput" placeholder="Masukkan email..." required>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+              <label for="passwordInput" class="form-label"> Password</label>
+              <input type="password" class="form-control" name="password" id="passwordInput" placeholder="Masukkan password..." required>
+            </div>
+
+            <!-- Tombol -->
+            <div class="d-grid">
+              <button class="btn btn-primary" type="submit"> Login</button>
+            </div>
+          </form>
+            <p class="text-center mt-3 ">Belum Punya Akun? <u><a href="./register.php"> Registrasi di sini</a></u></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
+
+<!-- JS -->
+<?php
+
+include '../../partials/script.php';
+?>
+ 
